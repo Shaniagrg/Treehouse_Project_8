@@ -1,7 +1,5 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Book extends Model {
     /**
@@ -13,40 +11,44 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  Book.init({
-    title: {
-      type: DataTypes.STRING,
-      allowNull:false, //this enforces that the value must exist
-      validate:{
-        notNull:{
-          msg: 'Title is required'
+  Book.init(
+    {
+      title: {
+        type: DataTypes.STRING,
+        allowNull: false, //this enforces that the value must exist
+        validate: {
+          notNull: {
+            msg: "Title is required",
+          },
+          notEmpty: {
+            // to prevent value from being set to an eampty string we use notEmpty validator
+            msg: "Title is required",
+          },
         },
-        notEmpty:{ // to prevent value from being set to an eampty string we use notEmpty validator
-          msg: 'Title is required'
-        }
-      }
-    },
-    author: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      validate: {
-        notNull:{
-          msg: 'Author is required '
+      },
+      author: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+          notNull: {
+            msg: "Author is required ",
+          },
+          notEmpty: {
+            msg: "Author is required ",
+          },
         },
-        notEmpty: {
-          msg: 'Author is required '
-        }
-      }
+      },
+      genre: {
+        type: DataTypes.STRING,
+      },
+      year: {
+        type: DataTypes.INTEGER,
+      },
     },
-    genre: {
-      type: DataTypes.STRING
-    },
-    year: {
-      type: DataTypes.INTEGER
+    {
+      sequelize,
+      modelName: "Book",
     }
-  }, {
-    sequelize,
-    modelName: 'Book',
-  });
+  );
   return Book;
 };
