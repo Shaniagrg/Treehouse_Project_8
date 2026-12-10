@@ -90,10 +90,19 @@ input {
   border-color: #e7e7e7;
   transition: 0.4s;
 }
-
+* {
+  box-sizing: border-box;
+}
 input[type="text"] {
   margin-left: 7px;
   width: 300px;
+  max-width: 100%;
+  padding: 10px;
+  background-color: #edf8f5;
+  border: 2px solid #019875;
+  border-radius: 4px;
+  box-sizing: border-box;
+  outline: none;
 }
 
 .error {
